@@ -29,6 +29,7 @@ jobs:
           # Đây là thông tin công khai nên dùng "Variables", không cần "Secrets"
           VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
           VITE_DISCORD_INVITE: ${{ vars.VITE_DISCORD_INVITE }}
+          VITE_DISCORD_SERVER_ID: ${{ vars.VITE_DISCORD_SERVER_ID }}
           VITE_GSC_TOKEN: ${{ vars.VITE_GSC_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -63,3 +63,11 @@ Nút ở góc phải header có 3 lựa chọn:
 Lựa chọn được nhớ trong `localStorage` (khóa `glc-theme`); mặc định là auto. Một script nhỏ trong `<head>` của `index.html` đặt theme trước khi trang vẽ nên không bị nháy màu.
 
 Muốn đổi khung giờ tối: sửa `DARK_FROM` / `DARK_UNTIL` trong `src/theme.js` **và** hai con số `18` / `6` trong script ở `index.html`. Màu của từng chế độ nằm ở `:root` và `:root[data-theme='dark']` trong `src/styles.css`.
+
+## Widget Discord (thành viên đang online)
+
+1. Discord: **Cài đặt server → Công cụ máy chủ → Bật Công Cụ Máy Chủ**, chọn kênh mời (Invite channel) rồi lưu.
+2. Lấy ID server: bật Chế độ nhà phát triển (Cài đặt → Nâng cao), chuột phải vào icon server → **Sao chép ID máy chủ**.
+3. GitHub: thêm biến `VITE_DISCORD_SERVER_ID` (tab Variables) rồi chạy lại Deploy.
+
+Không có biến này thì widget tự ẩn, trang vẫn bình thường. Màu widget tự theo light/dark của trang.

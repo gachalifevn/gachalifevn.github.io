@@ -1,5 +1,6 @@
 import { INVITE_URL, HAS_INVITE, SITE_NAME } from './config.js'
 import ThemeToggle from './ThemeToggle.jsx'
+import DiscordWidget from './DiscordWidget.jsx'
 
 const features = [
   { icon: '👗', title: 'Khoe OC', text: 'Đăng nhân vật bạn thiết kế, nhận lời khen và góp ý từ những người cùng sở thích.' },
@@ -175,6 +176,7 @@ export default function App() {
             <div className="center">
               <JoinButton>Vào server ngay</JoinButton>
             </div>
+            <DiscordWidget />
           </div>
         </section>
 
