@@ -7,13 +7,30 @@
   --line: #f4d9d2;
   --accent: #f26b5e;
   --accent-soft: #ffb09e;
-  --accent-ink: #5a1f2b;
+  --accent-ink: #3d1220;
+  --link: #c4453a; /* màu chữ/link: đậm hơn --accent để đủ tương phản trên nền sáng */
   --radius: 20px;
   color-scheme: light;
 }
 
+/* Chế độ tối do nút light/dark/auto quyết định (script đặt data-theme trên <html>) */
+:root[data-theme='dark'] {
+  --bg: #1f1619;
+  --surface: #2a1e22;
+  --alt: #261a1e;
+  --text: #fbeeea;
+  --muted: #cbb5ba;
+  --line: #43303a;
+  --accent: #ff8a7a;
+  --accent-soft: #ffb09e;
+  --accent-ink: #3d1620;
+  --link: #ff8a7a;
+  color-scheme: dark;
+}
+
+/* Phòng khi trình duyệt tắt JavaScript: theo cài đặt hệ thống */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #1f1619;
     --surface: #2a1e22;
     --alt: #261a1e;
@@ -23,6 +40,7 @@
     --accent: #ff8a7a;
     --accent-soft: #ffb09e;
     --accent-ink: #3d1620;
+    --link: #ff8a7a;
     color-scheme: dark;
   }
 }
@@ -52,7 +70,7 @@ img {
   height: auto;
 }
 a {
-  color: var(--accent);
+  color: var(--link);
   font-weight: 600;
 }
 h1,
@@ -140,7 +158,49 @@ nav a {
   font-size: 0.95rem;
 }
 nav a:hover {
-  color: var(--accent);
+  color: var(--link);
+}
+
+.bar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 18px;
+}
+
+/* ---------- Nút light / dark / auto ---------- */
+.theme {
+  display: inline-flex;
+  background: var(--alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+}
+.theme button {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.theme button:hover {
+  color: var(--text);
+}
+.theme button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.theme button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* ---------- Buttons ---------- */
@@ -187,7 +247,7 @@ summary:focus-visible {
   align-items: center;
 }
 .eyebrow {
-  color: var(--accent);
+  color: var(--link);
   font-weight: 700;
   letter-spacing: 0.02em;
   margin-bottom: 0.6em;
@@ -359,7 +419,8 @@ details p {
   .bar {
     flex-direction: column;
   }
-  nav {
+  nav,
+  .bar-right {
     justify-content: center;
   }
 }

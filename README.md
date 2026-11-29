@@ -51,3 +51,15 @@ npm run preview          # xem bản build
 
 ## Chỉnh nội dung
 Toàn bộ chữ nằm trong `src/App.jsx` (mảng `features`, `steps`, `safety`, `faqs`). Màu sắc ở đầu `src/styles.css`. Thay ảnh `public/icon.svg`, rồi chạy lại script tạo `og-image.png` nếu đổi icon (hoặc tự thay file PNG 1200×630).
+
+## Chế độ sáng / tối (light · dark · auto)
+
+Nút ở góc phải header có 3 lựa chọn:
+
+- **light**: luôn sáng.
+- **dark**: luôn tối.
+- **auto**: tự đổi theo **giờ trên thiết bị của người xem**: tối từ 18:00 đến 06:00, sáng còn lại. Trang tự kiểm tra lại mỗi phút và khi quay lại tab, nên đúng 18:00 / 06:00 sẽ đổi mà không cần tải lại. (Auto theo đồng hồ máy, không theo cài đặt sáng/tối của hệ điều hành.)
+
+Lựa chọn được nhớ trong `localStorage` (khóa `glc-theme`); mặc định là auto. Một script nhỏ trong `<head>` của `index.html` đặt theme trước khi trang vẽ nên không bị nháy màu.
+
+Muốn đổi khung giờ tối: sửa `DARK_FROM` / `DARK_UNTIL` trong `src/theme.js` **và** hai con số `18` / `6` trong script ở `index.html`. Màu của từng chế độ nằm ở `:root` và `:root[data-theme='dark']` trong `src/styles.css`.

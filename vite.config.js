@@ -1,7 +1,7 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
-const PLACEHOLDER_SITE = 'https://gachalifevn.github.io/'
+const PLACEHOLDER_SITE = 'https://YOUR-USERNAME.github.io/YOUR-REPO/'
 
 // Điền địa chỉ web, link mời Discord và mã Google vào index.html, rồi tạo sitemap.xml + robots.txt.
 function seoPlugin() {
